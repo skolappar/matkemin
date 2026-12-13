@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var D = window.MAT;
-  var S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: true };
+  var S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: true };
 
   var $ = function (id) { return document.getElementById(id); };
   var hudniva = $("hudniva"), hudupg = $("hudupg"), hudstjarnor = $("hudstjarnor");
@@ -101,14 +101,14 @@
   function nivaKlar() {
     $("spela").hidden = true;
     $("niva-titel").textContent = S.niva < 3 ? "Nivån är klar!" : "Alla nivåer är klara!";
-    $("niva-stjarnor").textContent = "5 uppgifter gjorda · " + S.stjarnor + " stjärnor";
+    $("niva-stjarnor").textContent = "★ " + (S.stjarnor - S.nivaStart) + " av 5";
     $("nivaklar").hidden = false;
     prata(D.NIVA_KLAR);
     var knapp = $("niva-vidare");
     knapp.textContent = S.niva < 3 ? "Nästa nivå" : "Se resultat";
     knapp.onclick = function () {
       $("nivaklar").hidden = true;
-      if (S.niva < 3) { S.niva++; S.idx = 0; $("spela").hidden = false; visa(); prata(D.NIVAER[S.niva - 1].intro); }
+      if (S.niva < 3) { S.niva++; S.idx = 0; S.nivaStart = S.stjarnor; $("spela").hidden = false; visa(); prata(D.NIVAER[S.niva - 1].intro); }
       else slut();
     };
   }
@@ -122,7 +122,7 @@
 
   function starta() {
     var ljud = S.ljud;
-    S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: ljud };
+    S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: ljud };
     $("startskarm").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
     $("spela").hidden = false;
     if (window.skolappar && window.skolappar.event) window.skolappar.event("round_start");
