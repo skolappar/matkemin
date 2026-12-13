@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://matkemin.shipholm.dev/kort.png">
 <meta property="og:type" content="website">
 <meta name="skolappar:kotten" content="top-left">
-<meta name="skolappar:version" content="2">
-<meta name="skolappar:updated" content="2026-12-08">
+<meta name="skolappar:version" content="3">
+<meta name="skolappar:updated" content="2026-12-13">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,7 +35,10 @@
 <main id="spela" hidden>
   <p class="fragrad" id="fragrad">Vad är maten gjord av?</p>
 
-  <div class="scen" id="scen" role="img" aria-label="Bild av mat och näringsämnen"></div>
+  <figure class="scen" id="scen">
+    <img class="bild" id="bild" src="bilder/potatis.svg" alt="" width="480" height="270">
+    <figcaption class="bildtext" id="bildtext"></figcaption>
+  </figure>
 
   <div class="svar" id="svar" role="group" aria-label="Svarskort"></div>
 
@@ -46,6 +49,7 @@
 
 <div id="startskarm" class="skarm">
   <div class="start-lada">
+    <img class="kotten" src="kotten/hej.svg" alt="Kotten vinkar" width="120" height="120">
     <h1>Matkemin</h1>
     <p class="underrubrik">Kolhydrater, proteiner och fetter – vad maten är gjord av och vad den gör i kroppen.</p>
     <button class="play" aria-label="Börja spela">Börja</button>
@@ -55,13 +59,14 @@
       <p><strong>Kemi åk 7–9.</strong> Det som tränas är att koppla en näringsgrupp till både en matvara och en funktion i kroppen – och att förstå att samma ämnen är kemi, inte bara mat.</p>
       <p class="lgr22">Kursplan, kemi åk 7–9: ”Kolhydrater, proteiner och fetter samt deras funktioner i människokroppen.”</p>
       <p>Fakta är hämtade från Livsmedelsverkets näringsuppgifter och Skolverkets kursplan i kemi. Röst: OmniVoice · CC BY-NC. Inga uppgifter sparas.</p>
-      <p class="version">Version 2 · uppdaterad 2026-12-10</p>
+      <p class="version">Version 3 · uppdaterad 2026-12-13</p>
     </details>
   </div>
 </div>
 
 <div id="nivaklar" class="skarm" hidden>
   <div class="start-lada">
+    <img class="kotten" src="kotten/godkand.svg" alt="Kotten är nöjd" width="120" height="120">
     <h2 id="niva-titel">Nivån är klar!</h2>
     <p class="underrubrik" id="niva-stjarnor">5 av 5 stjärnor</p>
     <button class="play" id="niva-vidare">Nästa nivå</button>
@@ -70,6 +75,7 @@
 
 <div id="slutskarm" class="skarm" hidden>
   <div class="start-lada">
+    <img class="kotten" src="kotten/jublar.svg" alt="Kotten jublar" width="140" height="140">
     <h2>Alla nivåer är klara!</h2>
     <p class="underrubrik" id="slut-rad">Du kan kolhydrater, proteiner och fetter.</p>
     <p class="slutstjarnor" id="slut-stjarnor">★ 15 av 15</p>

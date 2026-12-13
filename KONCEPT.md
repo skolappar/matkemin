@@ -16,7 +16,7 @@
 
 **Källor:** Livsmedelsverkets näringsuppgifter (energivärden, fiber, fettlösliga vitaminer) och Skolverkets kursplan i kemi. Anges i appens vuxenruta.
 
-**Varför iPad:** allt ryms på en skärm, tre stora kort i en rad, bilderna ritas i SVG (skarpa i alla storlekar, inga hämtade bilder), rösten är färdiga mp3-filer med omni.
+**Varför iPad:** allt ryms på en skärm, tre stora kort i en rad, bilderna är SVG-bilder gjorda med Shipholms draw och sparade i appen (skarpa i alla storlekar, inget hämtas utifrån), rösten är färdiga mp3-filer med omni.
 
 ## Testplan (mätbara krav)
 1. Spelbar med bara fingrar: hela en nivå klarad med `Input.dispatchTouchEvent`, inga hover- eller dragmoment.
