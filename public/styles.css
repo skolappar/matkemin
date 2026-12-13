@@ -39,8 +39,6 @@ h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px;color:var(--mork);}
 .underrubrik{font-size:clamp(18px,2.2vw,24px);margin:0 0 20px;}
 .play{min-height:64px;min-width:180px;font-size:24px;font-weight:700;border:none;border-radius:16px;
   background:var(--accent);color:#fff;cursor:pointer;padding:0 32px;}
-.kotten{display:block;margin:0 auto 8px;width:120px;height:120px;}
-#slutskarm .kotten{width:140px;height:140px;}
 .slutstjarnor{font-size:26px;font-weight:700;color:#8a5a14;}
 .vuxen{margin-top:22px;text-align:left;font-size:15px;line-height:1.5;}
 .vuxen summary{cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;}

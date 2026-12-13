@@ -78,11 +78,8 @@ const html = fs.readFileSync("./public/index.html", "utf8");
 ok(!/speechSynthesis/.test(app + html), "ingen talsyntes i koden");
 ok(html.indexOf("ljud/lines.js") < html.indexOf("ljud/rosten.js"), "lines.js före rosten.js");
 ok(html.includes("kotten.js"), "kodsnutten finns");
-// Kotten: de officiella bilderna på start-, nivå- och slutskärmen
-["hej", "godkand", "jublar"].forEach(k => {
-  ok(fs.existsSync("./public/kotten/" + k + ".svg"), "saknar public/kotten/" + k + ".svg");
-  ok(html.includes('src="kotten/' + k + '.svg"'), "index.html visar inte kotten/" + k + ".svg");
-});
+// åk 7–9: ingen Kotten-figur (guiden), bara kotten.js som lägger hemknappen i hörnet
+ok(!/<img[^>]*kotten\//.test(html) && !fs.existsSync("./public/kotten"), "åk 7–9 ska inte visa någon Kotten-figur");
 ok(html.includes('lang="sv"'), "lang=sv");
 ok(!/https?:\/\/(?!www\.skolappar\.org|matkemin\.shipholm\.dev)/.test(html.replace(/https:\/\/(www\.skolappar\.org|matkemin\.shipholm\.dev)/g, "")), "inga andra externa länkar");
 ok(fs.existsSync("./public/kort.png"), "kort.png finns");
